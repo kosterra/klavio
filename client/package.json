@@ -14,18 +14,18 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
-    "@mantine/core": "^9.8.1",
-    "@mantine/form": "^9.8.1",
-    "@mantine/hooks": "^9.7.5",
-    "@mantine/notifications": "^9.8.1",
+    "@mantine/core": "^9.8.2",
+    "@mantine/form": "^9.8.2",
+    "@mantine/hooks": "^9.8.2",
+    "@mantine/notifications": "^9.8.2",
     "@simplewebauthn/browser": "^14.0.0",
     "@tabler/icons-react": "^3.52.0",
     "i18next": "^26.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^17.1.13",
-    "react-router": "^8.5.1",
-    "vexflow": "^5.1.2"
+    "react-router": "^8.5.2",
+    "vexflow": "^5.9.0"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
