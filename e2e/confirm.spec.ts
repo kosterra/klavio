@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { signUpWithEmail, skipSetup, skipTheory, uniqueEmail } from './helpers';
+import { signUpWithEmail, skipSetup, skipTheory, uniqueEmail, greeting } from './helpers';
 
 test('leaving a lesson and signing out ask first', async ({ page }) => {
   test.setTimeout(90_000);
@@ -18,7 +18,7 @@ test('leaving a lesson and signing out ask first', async ({ page }) => {
   await page.goto('/lesson/keys-c');
   await skipTheory(page);
   await page.getByRole('button', { name: 'Lektion beenden' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Mia!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Mia') })).toBeVisible();
 
   // started: the X asks, «Weiterspielen» keeps the run
   await page.goto('/lesson/keys-c');
@@ -33,7 +33,7 @@ test('leaving a lesson and signing out ask first', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'C4', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Lektion beenden' }).click();
   await ask.getByRole('button', { name: 'Aufhören' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Mia!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Mia') })).toBeVisible();
 
   // signing out asks too
   await page.getByRole('button', { name: 'Menü' }).click();
@@ -41,5 +41,5 @@ test('leaving a lesson and signing out ask first', async ({ page }) => {
   const out = page.getByRole('dialog', { name: 'Abmelden?' });
   await expect(out).toBeVisible();
   await out.getByRole('button', { name: 'Angemeldet bleiben' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Mia!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Mia') })).toBeVisible();
 });

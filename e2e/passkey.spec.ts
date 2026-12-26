@@ -6,6 +6,7 @@ import {
   signUpWithEmail,
   uniqueEmail,
   skipSetup,
+  greeting,
 } from './helpers';
 
 test('sign up with e-mail, add a passkey in the account, then log in with it', async ({
@@ -30,7 +31,7 @@ test('sign up with e-mail, add a passkey in the account, then log in with it', a
   await page.getByRole('radio', { name: 'Olli, die Eule' }).click();
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
   await expect(page.getByText('Was du spielst, bleibt auf deinem Gerät.')).toBeVisible();
 
   // --- add a passkey under "Konto"
@@ -48,11 +49,11 @@ test('sign up with e-mail, add a passkey in the account, then log in with it', a
   await expect(page.getByRole('heading', { name: 'Wer spielt heute?' })).toBeVisible();
   await expect(page.getByText(/Richte einen Passkey ein/)).toHaveCount(0);
   await page.getByRole('button', { name: 'Lina' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
 
   // --- e-mail code login keeps working as the fallback
   await logout(page);
   await loginWithEmail(page, email, signUpCode);
   await page.getByRole('button', { name: 'Lina' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
 });

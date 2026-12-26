@@ -7,6 +7,7 @@ import {
   signUpWithEmail,
   uniqueEmail,
   skipSetup,
+  greeting,
 } from './helpers';
 import { audit } from './audit';
 
@@ -25,7 +26,7 @@ test('account name and parent PIN protect the parent area', async ({ page }) => 
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2016');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
 
   // --- right after login the parent area is open: rename the account, set a PIN
   await page.goto('/account');
@@ -50,7 +51,7 @@ test('account name and parent PIN protect the parent area', async ({ page }) => 
   // --- handing the device to the child locks the parent area
   await page.goto('/profiles');
   await page.getByRole('button', { name: 'Lina' }).click();
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
   await page.getByRole('button', { name: 'Menü' }).click();
   await page.getByRole('menuitem', { name: 'Konto' }).click();
   await expect(page.getByText('Gib die Eltern-PIN ein.')).toBeVisible();
@@ -59,7 +60,7 @@ test('account name and parent PIN protect the parent area', async ({ page }) => 
 
   // the child is never stuck at the PIN: back where it was
   await page.getByTestId('parent-gate-back').click();
-  await expect(page.getByRole('heading', { name: 'Hallo Lina!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Lina') })).toBeVisible();
   // … and sets up the microphone without the PIN
   await page.goto('/mic-setup');
   await expect(page.getByRole('heading', { name: 'Mikrofon einrichten' })).toBeVisible();
@@ -129,7 +130,7 @@ test('the input setup belongs to the parent area; a passkey can open it instead 
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2016');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await expect(page.getByRole('heading', { name: 'Hallo Tim!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: greeting('Tim') })).toBeVisible();
 
   // parent: a passkey, a PIN, and the passkey switch
   await page.goto('/account');

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { audit } from './audit';
-import { seedCompletedLessons, signUpWithEmail, uniqueEmail, skipSetup } from './helpers';
+import { seedCompletedLessons, signUpWithEmail, uniqueEmail, skipSetup, greeting } from './helpers';
 
 test('free play, metronome, wardrobe, family overview, placement and data export', async ({
   page,
@@ -12,7 +12,7 @@ test('free play, metronome, wardrobe, family overview, placement and data export
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2016');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await page.getByRole('heading', { name: 'Hallo Lina!' }).waitFor();
+  await page.getByRole('heading', { name: greeting('Lina') }).waitFor();
 
   // free play: the note played shows up big
   await page.goto('/play');

@@ -3,6 +3,13 @@ import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 const MAILPIT = process.env.E2E_MAILPIT_URL ?? 'http://localhost:8026';
 
+/**
+ * The start page's greeting for `name` – «Hallo Mia!», or the festive one on
+ * the days around Christmas and New Year (the specs run on any date).
+ */
+export const greeting = (name: string) =>
+  new RegExp(`^(Hallo|Frohe Weihnachten,|Guten Rutsch,|Gutes neues Jahr \\d{4},) ${name}!$`);
+
 export const uniqueEmail = (prefix: string) =>
   `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.ch`;
 
