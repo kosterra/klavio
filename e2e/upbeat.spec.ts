@@ -8,6 +8,7 @@ import {
   skipTheory,
   uniqueEmail,
   skipSetup,
+  greeting,
 } from './helpers';
 
 test('ties are held, not played again; an upbeat is counted in', async ({ page }) => {
@@ -23,7 +24,7 @@ test('ties are held, not played again; an upbeat is counted in', async ({ page }
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2016');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await page.getByRole('heading', { name: 'Hallo Lina!' }).waitFor();
+  await page.getByRole('heading', { name: greeting('Lina') }).waitFor();
   await seedCompletedLessons(
     page,
     LESSONS.slice(

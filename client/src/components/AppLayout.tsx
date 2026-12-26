@@ -102,6 +102,7 @@ export function AppLayout() {
     >
       <AppShell.Header px="md">
         <HeaderGarland />
+        <PeekingReindeer />
         <Group h="100%" justify="space-between" wrap="nowrap">
           <Group gap="xs" wrap="nowrap">
             <Burger
@@ -252,7 +253,6 @@ export function AppLayout() {
         <NavBells />
         <SideNav onNavigate={closeMobile} />
       </AppShell.Navbar>
-      <PeekingReindeer />
       <AppShell.Main className={activeProfile ? classes.withBottomNav : undefined}>
         <Outlet />
         <SiteFooter variant="compact" />

@@ -14,6 +14,18 @@
   --world-hill: color-mix(in srgb, var(--chapter-color) 22%, var(--klavio-surface));
   --world-hill-2: color-mix(in srgb, var(--chapter-color) 34%, var(--klavio-surface));
   --world-outline: color-mix(in srgb, var(--chapter-dark) 45%, var(--klavio-surface));
+
+  /* the play button's widest – the festive pieces stand next to it */
+  --hero-play-max: 26rem;
+}
+
+/*
+ * The festive time (SeasonDecor): room for what hangs from the top edge and,
+ * on phones, for the row of pieces under the play button – nothing hides
+ * behind the greeting or the button.
+ */
+.hero:has([data-hanging]) {
+  padding-top: calc(var(--mantine-spacing-xl) + 18px);
 }
 
 .heroScenery {
@@ -59,6 +71,20 @@
 @media (max-width: 36em) {
   .hero {
     padding: var(--mantine-spacing-md) var(--mantine-spacing-md) 56px;
+  }
+
+  .hero:has([data-hanging]) {
+    padding-top: calc(var(--mantine-spacing-md) + 18px);
+  }
+
+  .hero:has([data-ground]) {
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 36em) {
+  .hero:has([data-ground]) .playStone {
+    max-width: min(100%, var(--hero-play-max));
   }
 }
 

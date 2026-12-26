@@ -20,6 +20,15 @@ const L = (de: string, en: string): Localized => ({ 'de-CH': de, en });
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '2026.12.0',
+    changes: [
+      L(
+        'Korrektur: Weihnachten und Neujahr auf der Startseite – Schneemann, Adventskranz, Engel, Feuerwerk und Luftschlangen stehen nicht mehr hinter der Sprechblase oder dem Spielknopf, und das Rentier schaut jetzt oben aus der Kopfzeile statt über die Seite.',
+        'Fix: Christmas and New Year on the start page – the snowman, Advent wreath, angel, fireworks and streamers no longer hide behind the speech bubble or the play button, and the reindeer now peeks out of the header instead of over the page.',
+      ),
+    ],
+  },
+  {
     version: '2026.11.12',
     changes: [
       L(

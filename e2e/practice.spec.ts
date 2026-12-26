@@ -8,6 +8,7 @@ import {
   skipSetup,
   skipTheory,
   uniqueEmail,
+  greeting,
 } from './helpers';
 
 const summary = (page: Page) => page.getByRole('button', { name: 'Zum Lernpfad' });
@@ -42,7 +43,7 @@ test('new practice: listening, interval rain and sight-reading', async ({ page }
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2016');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await page.getByRole('heading', { name: 'Hallo Lina!' }).waitFor();
+  await page.getByRole('heading', { name: greeting('Lina') }).waitFor();
   await seedCompletedLessons(
     page,
     LESSONS.slice(

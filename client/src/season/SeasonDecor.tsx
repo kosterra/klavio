@@ -6,13 +6,9 @@ const INK = 'var(--klavio-comic-line)';
 const line = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: 'round' as const };
 
 /** The Advent wreath: fir, red bows, four candles – lit one more every Advent Sunday. */
-function Wreath({ candles, aside }: { candles: number; aside: boolean }) {
+function Wreath({ candles }: { candles: number }) {
   return (
-    <svg
-      className={`${classes.wreath} ${aside ? classes.wreathAside : ''}`}
-      viewBox="0 0 120 80"
-      aria-hidden
-    >
+    <svg className={classes.wreath} viewBox="0 0 120 80" aria-hidden data-piece="wreath">
       <ellipse cx="60" cy="62" rx="52" ry="14" fill="var(--mantine-color-green-8)" {...line} />
       {[-40, -20, 0, 20, 40].map((x) => (
         <ellipse
@@ -59,7 +55,13 @@ function Lights() {
   const bulbs = 14;
   const colors = ['red', 'yellow', 'teal', 'grape', 'orange'];
   return (
-    <svg className={classes.lights} viewBox="0 0 700 40" preserveAspectRatio="none" aria-hidden>
+    <svg
+      className={classes.lights}
+      viewBox="0 0 700 40"
+      preserveAspectRatio="none"
+      aria-hidden
+      data-hanging
+    >
       <path
         d={`M0 6 ${Array.from({ length: bulbs }, (_, i) => `Q${(i + 0.5) * 50} 28 ${(i + 1) * 50} 6`).join(' ')}`}
         fill="none"
@@ -87,7 +89,7 @@ function Lights() {
 /** The Christmas tree – with presents underneath and the star on top as they arrive. */
 function Tree({ gifts, star }: { gifts: boolean; star: boolean }) {
   return (
-    <svg className={classes.tree} viewBox="0 0 120 130" aria-hidden>
+    <svg className={classes.tree} viewBox="0 0 120 130" aria-hidden data-piece="tree">
       <rect x="54" y="104" width="12" height="16" fill="var(--mantine-color-orange-9)" {...line} />
       <path
         d="M60 18 L94 62 H78 L104 96 H84 L110 110 H10 L36 96 H16 L42 62 H26 Z"
@@ -151,7 +153,7 @@ function Tree({ gifts, star }: { gifts: boolean; star: boolean }) {
 function Streamers() {
   const colors = ['grape', 'yellow', 'teal', 'orange', 'pink', 'blue'];
   return (
-    <div className={classes.streamers} aria-hidden>
+    <div className={classes.streamers} aria-hidden data-hanging>
       {colors.map((c, i) => (
         <svg key={c} viewBox="0 0 20 90" style={{ left: `${6 + i * 16}%` }}>
           <path
@@ -167,23 +169,24 @@ function Streamers() {
   );
 }
 
-/** Fireworks over the start page on New Year's Eve and New Year's Day. */
+/** Fireworks over the landscape on New Year's Eve and New Year's Day. */
 function Fireworks() {
   const bursts = [
-    { x: 18, y: 30, c: 'yellow', d: 0 },
-    { x: 52, y: 18, c: 'pink', d: 0.8 },
-    { x: 80, y: 34, c: 'teal', d: 1.5 },
-    { x: 36, y: 46, c: 'orange', d: 2.1 },
-    { x: 68, y: 52, c: 'grape', d: 2.8 },
+    { c: 'yellow', d: 0 },
+    { c: 'pink', d: 0.8 },
+    { c: 'teal', d: 1.5 },
+    { c: 'orange', d: 2.1 },
+    { c: 'grape', d: 2.8 },
+    { c: 'blue', d: 0.4 },
   ];
   return (
-    <div className={classes.fireworks} aria-hidden>
+    <div className={classes.ground} aria-hidden data-ground>
       {bursts.map((b) => (
         <svg
-          key={`${b.x}-${b.y}`}
+          key={b.c}
           viewBox="-50 -50 100 100"
           className={classes.burst}
-          style={{ left: `${b.x}%`, top: `${b.y}%`, animationDelay: `${b.d}s` }}
+          style={{ animationDelay: `${b.d}s` }}
         >
           {Array.from({ length: 12 }, (_, i) => {
             const a = (i * Math.PI) / 6;
@@ -508,6 +511,10 @@ function Bethlehem() {
  * Advent wreath, lights, snow, the tree with presents and star, the visitors
  * of the day (Samichlaus, snowman, angel, the sleigh …); streamers and
  * fireworks at New Year. Decoration only.
+ *
+ * Nothing may hide behind the greeting or the play button: what hangs from
+ * the top edge is marked `data-hanging`, the row of pieces standing on the
+ * landscape `data-ground` – the stage keeps room free for both.
  */
 export function SeasonDecor({ season }: { season: Season }) {
   if (season.phase === 'none') return null;
@@ -526,21 +533,28 @@ export function SeasonDecor({ season }: { season: Season }) {
     );
   }
   const has = (p: Parameters<typeof hasPiece>[1]) => hasPiece(season, p);
+  // most important first: they stand on the right, and what no longer fits drops out
+  const ground = [
+    has('wreath') && <Wreath key="wreath" candles={season.candles} />,
+    has('tree') && <Tree key="tree" gifts={has('gifts')} star={has('star')} />,
+    has('samichlaus') && <Samichlaus key="samichlaus" />,
+    has('snowman') && <Snowman key="snowman" />,
+    has('angel') && <Angel key="angel" />,
+    has('bethlehem') && <Bethlehem key="bethlehem" />,
+    has('sled') && <Sled key="sled" />,
+    has('sack') && <Sack key="sack" />,
+    has('cookies') && <Cookies key="cookies" />,
+  ].filter(Boolean);
   return (
     <div className={classes.decor} data-testid="season-decor" data-season={season.phase}>
       {has('snowfall') && <Snowfall height={320} />}
       {has('lights') && <Lights />}
-      {has('bethlehem') && <Bethlehem />}
-      {has('angel') && <Angel />}
       {has('santa') && <SantaFlight />}
-      {/* the reindeer peeks in at the top right: the wreath makes room */}
-      {has('wreath') && <Wreath candles={season.candles} aside={has('reindeer')} />}
-      {has('tree') && <Tree gifts={has('gifts')} star={has('star')} />}
-      {has('samichlaus') && <Samichlaus />}
-      {has('snowman') && <Snowman />}
-      {has('sack') && <Sack />}
-      {has('sled') && <Sled />}
-      {has('cookies') && <Cookies />}
+      {ground.length > 0 && (
+        <div className={classes.ground} data-ground>
+          {ground}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { signUpWithEmail, skipTheory, uniqueEmail, skipSetup } from './helpers';
+import { signUpWithEmail, skipTheory, uniqueEmail, skipSetup, greeting } from './helpers';
 import { audit } from './audit';
 
 // a phone: narrow, touch only
@@ -27,7 +27,7 @@ test('on a phone the keys are big enough, move by an octave, a swipe scrolls and
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2018');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await page.getByRole('heading', { name: 'Hallo Lina!' }).waitFor();
+  await page.getByRole('heading', { name: greeting('Lina') }).waitFor();
 
   await page.goto('/lesson/keys-c');
   await skipTheory(page);
@@ -84,7 +84,7 @@ test('the avatar menu opens on the screen, also when scrolled down', async ({ pa
   await page.getByRole('dialog').getByLabel('Geburtsjahr').fill('2017');
   await page.getByRole('button', { name: 'Profil erstellen' }).click();
   await skipSetup(page);
-  await page.getByRole('heading', { name: 'Hallo Olli!' }).waitFor();
+  await page.getByRole('heading', { name: greeting('Olli') }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 800));
   await page.getByRole('button', { name: 'Menü' }).tap();
   const menu = page.getByRole('menu');

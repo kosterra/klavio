@@ -1,7 +1,7 @@
 /* decoration only: never catches a tap */
 .garland,
 .logoCap,
-.reindeer,
+.reindeerSlot,
 .snowBottom,
 .snowSide,
 .bells {
@@ -26,15 +26,21 @@
   transform: rotate(-14deg);
 }
 
-/* peeks in at the top right, under the header – and ducks away again now and then */
+/* rises out of the header's lower edge in the middle – and ducks away again now and then */
+.reindeerSlot {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 64px;
+  margin-left: -32px;
+  overflow: hidden;
+}
+
 .reindeer {
-  position: fixed;
-  z-index: 150;
-  top: calc(var(--app-shell-header-height, 60px) + 4px);
-  right: -22px;
-  width: 96px;
-  transform: rotate(-28deg);
-  transform-origin: 100% 100%;
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  width: 64px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -62,12 +68,12 @@
   0%,
   62%,
   100% {
-    transform: translateX(0) rotate(-28deg);
+    transform: translateY(0);
   }
 
   72%,
   86% {
-    transform: translateX(90px) rotate(-28deg);
+    transform: translateY(100%);
   }
 }
 
@@ -115,11 +121,4 @@
   top: 10px;
   right: 10px;
   width: 44px;
-}
-
-@media (max-width: 36em) {
-  .reindeer {
-    width: 64px;
-    right: -16px;
-  }
 }

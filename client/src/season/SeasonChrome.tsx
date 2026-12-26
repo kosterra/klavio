@@ -4,7 +4,7 @@ import classes from './SeasonChrome.module.css';
 
 /*
  * The festive time outside the start page: in the header, on the logo, in the
- * navigation – and a reindeer peeking in at the top right. Decoration only
+ * navigation – and a reindeer peeking up out of the header. Decoration only
  * (aria-hidden, no pointer events), own artwork.
  */
 
@@ -77,76 +77,76 @@ export function LogoCap() {
   );
 }
 
-/** A reindeer with a red nose, peeking in from the top right corner. */
+/**
+ * A reindeer with a red nose, peeking up out of the header's lower edge, in
+ * the free middle – never over the page's content.
+ */
 export function PeekingReindeer() {
   const season = useSeason();
   if (!hasPiece(season, 'reindeer')) return null;
   const line = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: 'round' as const };
   return (
-    <svg
-      className={classes.reindeer}
-      viewBox="0 0 140 140"
-      aria-hidden
-      data-testid="season-reindeer"
-    >
-      {/* antlers */}
-      <path
-        d="M48 38 Q36 20 42 4 M42 22 Q30 20 26 10 M92 38 Q104 20 98 4 M98 22 Q110 20 114 10"
-        stroke="var(--mantine-color-orange-9)"
-        strokeWidth="5"
-        fill="none"
-        strokeLinecap="round"
-      />
-      {/* ears */}
-      <ellipse
-        cx="38"
-        cy="50"
-        rx="12"
-        ry="6"
-        fill="var(--mantine-color-orange-8)"
-        {...line}
-        transform="rotate(-30 38 50)"
-      />
-      <ellipse
-        cx="102"
-        cy="50"
-        rx="12"
-        ry="6"
-        fill="var(--mantine-color-orange-8)"
-        {...line}
-        transform="rotate(30 102 50)"
-      />
-      {/* neck and round head */}
-      <path
-        d="M50 140 Q48 100 56 84 H84 Q92 100 90 140 Z"
-        fill="var(--mantine-color-orange-8)"
-        {...line}
-      />
-      <circle cx="70" cy="62" r="28" fill="var(--mantine-color-orange-8)" {...line} />
-      {/* muzzle */}
-      <ellipse cx="70" cy="82" rx="20" ry="15" fill="var(--mantine-color-orange-2)" {...line} />
-      <circle cx="59" cy="58" r="4.5" fill={INK} />
-      <circle cx="81" cy="58" r="4.5" fill={INK} />
-      <circle cx="60.5" cy="56.5" r="1.5" fill="#fff" />
-      <circle cx="82.5" cy="56.5" r="1.5" fill="#fff" />
-      {/* the red nose */}
-      <circle
-        className={classes.nose}
-        cx="70"
-        cy="76"
-        r="8"
-        fill="var(--mantine-color-red-6)"
-        {...line}
-      />
-      <circle cx="67" cy="73" r="2.2" fill="rgb(255 255 255 / 70%)" />
-      <path
-        d="M62 89 Q70 95 78 89"
-        stroke={INK}
-        strokeWidth="2.2"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className={classes.reindeerSlot} aria-hidden>
+      <svg className={classes.reindeer} viewBox="0 0 140 140" data-testid="season-reindeer">
+        {/* antlers */}
+        <path
+          d="M48 38 Q36 20 42 4 M42 22 Q30 20 26 10 M92 38 Q104 20 98 4 M98 22 Q110 20 114 10"
+          stroke="var(--mantine-color-orange-9)"
+          strokeWidth="5"
+          fill="none"
+          strokeLinecap="round"
+        />
+        {/* ears */}
+        <ellipse
+          cx="38"
+          cy="50"
+          rx="12"
+          ry="6"
+          fill="var(--mantine-color-orange-8)"
+          {...line}
+          transform="rotate(-30 38 50)"
+        />
+        <ellipse
+          cx="102"
+          cy="50"
+          rx="12"
+          ry="6"
+          fill="var(--mantine-color-orange-8)"
+          {...line}
+          transform="rotate(30 102 50)"
+        />
+        {/* neck and round head */}
+        <path
+          d="M50 140 Q48 100 56 84 H84 Q92 100 90 140 Z"
+          fill="var(--mantine-color-orange-8)"
+          {...line}
+        />
+        <circle cx="70" cy="62" r="28" fill="var(--mantine-color-orange-8)" {...line} />
+        {/* muzzle */}
+        <ellipse cx="70" cy="82" rx="20" ry="15" fill="var(--mantine-color-orange-2)" {...line} />
+        <circle cx="59" cy="58" r="4.5" fill={INK} />
+        <circle cx="81" cy="58" r="4.5" fill={INK} />
+        <circle cx="60.5" cy="56.5" r="1.5" fill="#fff" />
+        <circle cx="82.5" cy="56.5" r="1.5" fill="#fff" />
+        {/* the red nose */}
+        <circle
+          className={classes.nose}
+          cx="70"
+          cy="76"
+          r="8"
+          fill="var(--mantine-color-red-6)"
+          {...line}
+        />
+        <circle cx="67" cy="73" r="2.2" fill="rgb(255 255 255 / 70%)" />
+        <path
+          d="M62 89 Q70 95 78 89"
+          stroke={INK}
+          strokeWidth="2.2"
+          fill="none"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
   );
 }
 
