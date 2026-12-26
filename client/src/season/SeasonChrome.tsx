@@ -150,6 +150,9 @@ export function PeekingReindeer() {
   );
 }
 
+/** Gentle snow mounds along the top edge: each one a curve of its own, so none dips to the bottom. */
+const SNOW_TOP = `M0 6 ${Array.from({ length: 16 }, (_, i) => `Q${i * 25 + 12.5} ${i % 2 ? 1 : 2} ${(i + 1) * 25} ${i % 3 ? 6 : 5}`).join(' ')}`;
+
 /** Snow on top of the navigation (the bottom bar on phones, the side menu). */
 export function NavSnow({ place }: { place: 'bottom' | 'side' }) {
   const season = useSeason();
@@ -162,11 +165,13 @@ export function NavSnow({ place }: { place: 'bottom' | 'side' }) {
       aria-hidden
       data-testid={`season-snow-${place}`}
     >
+      <path d={`${SNOW_TOP} V14 H0 Z`} fill="#fff" />
       <path
-        d="M0 6 Q10 0 22 5 T48 4 T78 6 T110 3 T140 6 T172 4 T204 6 T236 3 T268 6 T300 4 T332 6 T364 3 T400 5 V14 H0 Z"
-        fill="#fff"
+        d={SNOW_TOP}
+        fill="none"
         stroke="var(--mantine-color-gray-3)"
         strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );

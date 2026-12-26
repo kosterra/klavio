@@ -16,7 +16,7 @@ export const SCHEDULE = {
   wreath: [[-4, 24]], // the Advent wreath – a candle more every Advent Sunday
   snowfall: [[-3, 26]], // light snow over the start page
   stickers: [[-2, 26]], // Christmas stickers along the path
-  lights: [[-1, 26]], // fairy lights on the start page
+  lights: [[-1, 0]], // fairy lights on the start page – until the garland takes over
   cap: [[0, 26]], // a Santa cap for the figure
   garland: [[1, 26]], // a fir garland under the header
   navSnow: [[2, 26]], // snow on the navigation
