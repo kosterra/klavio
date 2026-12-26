@@ -185,7 +185,7 @@
   height: calc(var(--ground-h) * 0.4);
 }
 
-/* Christmas Eve: the sleigh flies along the fairy lights */
+/* Christmas Eve: the sleigh flies along the top edge */
 .flight {
   position: absolute;
   top: 0;

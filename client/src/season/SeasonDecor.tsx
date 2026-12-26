@@ -431,7 +431,13 @@ function Sled() {
 /** Christmas Eve: the sleigh with its reindeer flies over the sky. */
 function SantaFlight() {
   return (
-    <svg className={classes.flight} viewBox="0 0 220 60" aria-hidden data-piece="santa">
+    <svg
+      className={classes.flight}
+      viewBox="0 0 220 60"
+      aria-hidden
+      data-piece="santa"
+      data-hanging
+    >
       {[0, 1].map((i) => (
         <g key={i} transform={`translate(${118 + i * 46} ${i * 4})`}>
           <path

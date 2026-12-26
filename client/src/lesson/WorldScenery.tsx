@@ -202,6 +202,14 @@ const TILES: Record<WorldId, { width: number; draw: ReactNode }> = {
   ...JOURNEY_TILES,
 };
 
+/*
+ * Snowdrifts over the landscape: one long line instead of a repeated pattern –
+ * the browser leaves hairline seams between pattern tiles, which showed as
+ * vertical lines in the snow.
+ */
+const SNOW_DRIFTS = 72; // × 56 = 4032 wide, wider than any screen
+const SNOW_TOP = `M0 31 ${Array.from({ length: SNOW_DRIFTS }, (_, i) => `Q${i * 56 + 14} 23 ${i * 56 + 28} 30 T${(i + 1) * 56} 31`).join(' ')}`;
+
 /** The landscape along the bottom edge of a world, repeated across the full width. */
 export function Scenery({
   world,
@@ -229,21 +237,6 @@ export function Scenery({
         >
           {tile.draw}
         </pattern>
-        <pattern
-          id={`${id}-snow`}
-          patternUnits="userSpaceOnUse"
-          width={56}
-          height={SCENERY_HEIGHT}
-          y={height - SCENERY_HEIGHT}
-        >
-          <path
-            d="M0 41 V31 Q14 23 28 30 T56 31 V41 Z"
-            fill="var(--klavio-snow)"
-            stroke="var(--klavio-snow-edge)"
-            strokeWidth="1.5"
-          />
-          <circle cx="40" cy="31" r="1.6" fill="var(--klavio-snow)" />
-        </pattern>
       </defs>
       <rect
         x="0"
@@ -253,13 +246,13 @@ export function Scenery({
         fill={`url(#${id})`}
       />
       {snowy && (
-        <rect
-          x="0"
-          y={height - SCENERY_HEIGHT}
-          width="100%"
-          height={SCENERY_HEIGHT}
-          fill={`url(#${id}-snow)`}
-        />
+        <g transform={`translate(0 ${height - SCENERY_HEIGHT})`}>
+          <path d={`${SNOW_TOP} V41 H0 Z`} fill="var(--klavio-snow)" />
+          <path d={SNOW_TOP} fill="none" stroke="var(--klavio-snow-edge)" strokeWidth="1.5" />
+          {Array.from({ length: SNOW_DRIFTS }, (_, i) => (
+            <circle key={i} cx={i * 56 + 40} cy="31" r="1.6" fill="var(--klavio-snow)" />
+          ))}
+        </g>
       )}
     </svg>
   );
