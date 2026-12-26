@@ -20,6 +20,15 @@ const L = (de: string, en: string): Localized => ({ 'de-CH': de, en });
  */
 export const CHANGELOG: Release[] = [
   {
+    version: UPCOMING,
+    changes: [
+      L(
+        'Korrektur: Der Schnee auf der unteren Leiste und auf den Landschaften hat keine Lücken und Striche mehr, und auf der Startseite hängt nur noch eine Girlande statt zwei übereinander.',
+        'Fix: the snow on the bottom bar and on the landscapes no longer has gaps and lines, and the start page has just one garland instead of two hanging one above the other.',
+      ),
+    ],
+  },
+  {
     version: '2026.12.0',
     changes: [
       L(
